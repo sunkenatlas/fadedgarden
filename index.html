@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>fadedgarden</title>
+    <meta name="description" content="fadedgarden.org — a fading botanical glasshouse where touch restores lost color." />
+    <meta name="theme-color" content="#0b0f0e" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Plus+Jakarta+Sans:wght@300;400&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="canvas-stage" aria-label="Interactive 3D fading botanical conservatory"></div>
+
+    <!-- Projected subtle 3D spatial discovery beacons resting directly on sanctuaries in the mist -->
+    <div id="sanctuary-markers" class="sanctuary-markers" aria-label="Discoverable garden sanctuaries">
+      <button type="button" class="spatial-beacon" data-beacon="heart" aria-label="Return to The Bloom">
+        <span class="beacon-ring" aria-hidden="true"></span>
+        <span class="beacon-label">The Bloom</span>
+      </button>
+      <button type="button" class="spatial-beacon" data-beacon="buds" aria-label="Explore Weeping Buds">
+        <span class="beacon-ring" aria-hidden="true"></span>
+        <span class="beacon-label">Weeping Buds</span>
+      </button>
+      <button type="button" class="spatial-beacon" data-beacon="cloche" aria-label="Explore Bell Jar">
+        <span class="beacon-ring" aria-hidden="true"></span>
+        <span class="beacon-label">Bell Jar</span>
+      </button>
+      <button type="button" class="spatial-beacon" data-beacon="ghost" aria-label="Explore Ghost Flora">
+        <span class="beacon-ring" aria-hidden="true"></span>
+        <span class="beacon-label">Ghost Flora</span>
+      </button>
+    </div>
+
+    <main class="sanctuary-chrome">
+      <header class="top-bar">
+        <a class="domain-mark" href="./" aria-label="fadedgarden.org home">fadedgarden.org</a>
+        <p id="phase-note" class="phase-note" aria-live="polite">Color drains softly toward pale glass</p>
+      </header>
+
+      <section class="title-anchor" aria-label="Title and exploration compass">
+        <h1 id="garden-title" class="garden-title">fadedgarden</h1>
+        <p id="garden-whisper" class="garden-whisper">
+          Sweep light to restore lost color. Hold to remember the bloom before it fades again.
+        </p>
+
+        <!-- Minimal 4-node botanical exploration trail -->
+        <nav class="sanctuary-trail" aria-label="Explore sanctuaries in the garden">
+          <button type="button" class="trail-node" data-sanctuary="heart" aria-pressed="true" data-discovered="true">
+            <span class="trail-dot" aria-hidden="true"></span>
+            <span class="trail-name">The Bloom</span>
+          </button>
+          <button type="button" class="trail-node" data-sanctuary="buds" aria-pressed="false" data-discovered="false">
+            <span class="trail-dot" aria-hidden="true"></span>
+            <span class="trail-name">Weeping Buds</span>
+          </button>
+          <button type="button" class="trail-node" data-sanctuary="cloche" aria-pressed="false" data-discovered="false">
+            <span class="trail-dot" aria-hidden="true"></span>
+            <span class="trail-name">Bell Jar</span>
+          </button>
+          <button type="button" class="trail-node" data-sanctuary="ghost" aria-pressed="false" data-discovered="false">
+            <span class="trail-dot" aria-hidden="true"></span>
+            <span class="trail-name">Ghost Flora</span>
+          </button>
+        </nav>
+      </section>
+
+      <footer class="bottom-bar">
+        <nav class="phase-nav" aria-label="Stages of fading">
+          <button type="button" class="phase-btn" data-phase="fading" aria-pressed="true">Fading</button>
+          <button type="button" class="phase-btn" data-phase="remembered" aria-pressed="false">Remembered</button>
+          <button type="button" class="phase-btn" data-phase="bleached" aria-pressed="false">Bleached</button>
+          <button type="button" class="phase-btn" data-phase="ashes" aria-pressed="false">Ashes</button>
+        </nav>
+
+        <div class="controls-group">
+          <button type="button" id="btn-sound" class="quiet-btn" data-active="false" aria-pressed="false">
+            <span class="sound-dot" aria-hidden="true"></span>
+            <span>Sound</span>
+          </button>
+
+          <button type="button" id="btn-motion" class="quiet-btn" aria-label="Pause garden motion">
+            <span id="motion-label">Stillness</span>
+          </button>
+
+          <button type="button" id="btn-zen" class="quiet-btn" aria-label="Hide interface overlay">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z" />
+              <circle cx="12" cy="12" r="2.6" />
+            </svg>
+            <span>Quiet</span>
+          </button>
+        </div>
+      </footer>
+    </main>
+
+    <button type="button" id="btn-zen-restore" class="zen-restore-btn" aria-label="Restore interface overlay">
+      Show controls
+    </button>
+
+    <div id="cursor-halo" class="cursor-halo" aria-hidden="true"></div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
